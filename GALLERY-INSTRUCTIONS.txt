@@ -1,0 +1,21 @@
+GM2LF AUTOMATIC GALLERY
+
+Upload photographs into one of these folders:
+  gallery/community-events
+  gallery/projects
+  gallery/minibus
+  gallery/gracie
+
+Use JPG, JPEG, PNG, WEBP or GIF. The filename becomes the caption, for example:
+  Summer Fun Day 2026.jpg  ->  Summer Fun Day 2026
+
+WHEN USING GITHUB
+Commit/upload the photos to the correct folder. The included GitHub Actions workflow automatically rebuilds gallery-data.json and deploys the site.
+
+WHEN PREVIEWING LOCALLY
+Run this from the extracted website folder:
+  python scripts/build-gallery.py
+The generated gallery-data.js makes the gallery work even when index.html is opened directly from your computer.
+
+PHOTO GUIDANCE
+Use landscape or portrait images. Aim for under 2 MB per image where possible. Do not upload photographs without permission, especially photographs of children.

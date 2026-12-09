@@ -1,6 +1,12 @@
 {
   "items": [
     {
+      "src": "gallery/community-events/Community events placeholder.jpeg",
+      "category": "community-events",
+      "categoryLabel": "Community Events",
+      "caption": "Community events placeholder"
+    },
+    {
       "src": "gallery/minibus/Community Minibus Hire.jpg",
       "category": "minibus",
       "categoryLabel": "Minibus",

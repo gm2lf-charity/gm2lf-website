@@ -1,18 +1,41 @@
-#!/usr/bin/env python3
-import json, re
-from pathlib import Path
-root=Path(__file__).resolve().parents[1]
-gallery=root/'gallery'
-exts={'.jpg','.jpeg','.png','.webp','.gif'}
-labels={'community-events':'Community Events','projects':'Projects','minibus':'Minibus','gracie':'Gracie'}
-items=[]
-for folder,label in labels.items():
-    d=gallery/folder
-    for p in sorted(d.iterdir(),key=lambda x:x.name.lower()):
-        if p.is_file() and p.suffix.lower() in exts:
-            caption=re.sub(r'[-_]+',' ',p.stem).strip()
-            items.append({'src':p.relative_to(root).as_posix(),'category':folder,'categoryLabel':label,'caption':caption})
-data={'items':items}
-(root/'gallery-data.json').write_text(json.dumps(data,indent=2),encoding='utf-8')
-(root/'gallery-data.js').write_text('window.GM2LF_GALLERY_DATA = '+json.dumps(data,indent=2)+';\n',encoding='utf-8')
-print(f'Generated gallery-data.json with {len(items)} image(s).')
+name: Update GM2LF Gallery
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'gallery/**'
+      - 'scripts/build-gallery.py'
+      - '.github/workflows/update-gallery.yml'
+
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-gallery:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Generate gallery
+        run: python scripts/build-gallery.py
+
+      - name: Commit updated gallery data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add gallery-data.json gallery-data.js
+          if ! git diff --cached --quiet; then
+            git commit -m "Automatically update GM2LF gallery"
+            git push
+          fi

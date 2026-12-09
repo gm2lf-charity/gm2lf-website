@@ -7,12 +7,6 @@ window.GM2LF_GALLERY_DATA = {
       "caption": "Community Events"
     },
     {
-      "src": "gallery/projects/projects placeholder.jpeg",
-      "category": "projects",
-      "categoryLabel": "Projects",
-      "caption": "projects placeholder"
-    },
-    {
       "src": "gallery/projects/Projects.jpeg",
       "category": "projects",
       "categoryLabel": "Projects",

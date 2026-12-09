@@ -13,6 +13,12 @@ window.GM2LF_GALLERY_DATA = {
       "caption": "projects placeholder"
     },
     {
+      "src": "gallery/projects/Projects.jpeg",
+      "category": "projects",
+      "categoryLabel": "Projects",
+      "caption": "Projects"
+    },
+    {
       "src": "gallery/minibus/Community Minibus Hire.jpg",
       "category": "minibus",
       "categoryLabel": "Minibus",

@@ -11,6 +11,18 @@ window.GM2LF_GALLERY_DATA = {
       "category": "gracie",
       "categoryLabel": "Gracie",
       "caption": "Meet Gracie"
+    },
+    {
+      "src": "images/Community Events.jpeg",
+      "category": "community-events",
+      "categoryLabel": "Community Events",
+      "caption": "Community Events"
+    },
+    {
+      "src": "images/Projects.jpeg",
+      "category": "projects",
+      "categoryLabel": "Projects",
+      "caption": "Community Projects"
     }
   ]
 };

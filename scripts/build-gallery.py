@@ -1,23 +1,15 @@
 from pathlib import Path
+from urllib.parse import quote
 import json
-
-root = Path(__file__).resolve().parents[1]
-gallery = root / 'gallery'
-exts = {'.jpg', '.jpeg', '.png', '.webp', '.gif'}
-items = []
-if gallery.exists():
-    for folder in sorted((p for p in gallery.iterdir() if p.is_dir()), key=lambda p: p.name.casefold()):
-        photos = sorted((p for p in folder.iterdir() if p.is_file() and p.suffix.lower() in exts), key=lambda p: p.name.casefold())
-        if not photos:
-            continue
-        cover = next((p for p in photos if p.name.lower() == 'cover.jpg'), photos[0])
-        # Use JSON encoding to safely handle spaces, punctuation and Unicode in paths.
-        def webpath(p):
-            from urllib.parse import quote
-            return '/'.join(quote(part) for part in p.relative_to(root).parts)
-        items.append({'name': folder.name, 'cover': webpath(cover), 'photos': [{'src': webpath(p), 'name': p.stem} for p in photos if p != cover]})
-        # cover.jpg is a thumbnail, not a gallery photograph unless it is the only image.
-        if not items[-1]['photos']:
-            items[-1]['photos'] = [{'src': webpath(cover), 'name': cover.stem}]
-(root / 'gallery-data.js').write_text('window.GM2LF_GALLERY = ' + json.dumps(items, ensure_ascii=False, indent=2) + ';\n', encoding='utf-8')
-print(f'Generated {len(items)} event galleries')
+root=Path(__file__).resolve().parents[1]
+albums=[]
+def url(p):return '/'.join(quote(x) for x in p.relative_to(root).parts)
+for folder in sorted((x for x in (root/'gallery').iterdir() if x.is_dir()),key=lambda x:x.name.casefold()) if (root/'gallery').exists() else []:
+    # Existing legacy minibus/gracie photographs remain in gallery-data.js.
+    # Exclude these folders from automatic albums to avoid duplicate entries.
+    if folder.name.casefold() in ('minibus','gracie'):continue
+    photos=sorted((x for x in folder.iterdir() if x.is_file() and x.suffix.lower() in ('.jpg','.jpeg','.png','.webp','.gif')),key=lambda x:x.name.casefold())
+    if not photos:continue
+    cover=next((x for x in photos if x.name.casefold()=='cover.jpg'),photos[0]);gallery=[x for x in photos if x!=cover] or [cover]
+    albums.append({'name':folder.name,'cover':url(cover),'photos':[{'src':url(x),'name':x.stem} for x in gallery]})
+(root/'gallery-albums.js').write_text('window.GM2LF_ALBUMS = '+json.dumps(albums,ensure_ascii=False,indent=2)+';\n',encoding='utf-8')

@@ -11,7 +11,7 @@ window.GM2LF_GALLERY_DATA = {
       "category": "projects",
       "categoryLabel": "Projects",
       "caption": "Community Projects"
-    }
+    },
     {
       "src": "gallery/minibus/Community Minibus Hire.jpg",
       "category": "minibus",

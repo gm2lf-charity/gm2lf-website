@@ -1,0 +1,17 @@
+/* Gallery additions; existing styles.css remains unchanged. */
+#gallery .gm-gallery-back { display:inline-block; margin:0 0 1.25rem; padding:.7rem 1.1rem; border:1px solid #cad5d0; border-radius:12px; background:white; color:#1b5543; cursor:pointer; font-weight:700; }
+#gallery .gm-gallery-back[hidden], #gallery-empty[hidden], #gallery-lightbox[hidden] { display:none !important; }
+#gallery .gallery-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:1.25rem; margin-top:1.5rem; }
+#gallery .gm-gallery-card { display:flex; flex-direction:column; text-align:left; padding:0; overflow:hidden; background:#fff; color:#203b34; border:1px solid #dce6df; border-radius:16px; box-shadow:0 5px 16px #00000012; cursor:pointer; font:inherit; }
+#gallery .gm-gallery-card img, #gallery .gm-gallery-placeholder { width:100%; aspect-ratio:4/3; object-fit:cover; }
+#gallery .gm-gallery-placeholder { display:grid; place-items:center; padding:1rem; background:linear-gradient(135deg,#286b54,#7cb698); color:white; font-weight:800; font-size:1.5rem; text-align:center; }
+#gallery .gm-gallery-card-title { padding:1rem 1rem .25rem; font-weight:800; font-size:1.12rem; }
+#gallery .gm-gallery-card-subtitle { padding:0 1rem 1rem; color:#52645d; font-size:.92rem; }
+#gallery button:focus-visible, #gallery-lightbox button:focus-visible { outline:3px solid #e5a640; outline-offset:3px; }
+#gallery-lightbox { position:fixed; inset:0; z-index:9999; background:#000e; display:flex; align-items:center; justify-content:center; gap:1rem; padding:4rem 1rem 2rem; color:white; }
+#gallery-lightbox figure { margin:0; text-align:center; max-width:min(80vw,1100px); }
+#gallery-lightbox figure img { display:block; max-width:100%; max-height:72vh; margin:auto; object-fit:contain; }
+#gallery-lightbox .lightbox-caption { margin-top:.75rem; }
+#gallery-lightbox button { border:0; border-radius:50%; width:2.8rem; height:2.8rem; flex-shrink:0; cursor:pointer; background:#ffffff25; color:white; font-size:2rem; }
+#gallery-lightbox .lightbox-close { position:absolute; top:1rem; right:1rem; }
+@media(max-width:480px) { #gallery-lightbox { gap:.25rem; padding-left:.3rem; padding-right:.3rem; } #gallery-lightbox figure { max-width:calc(100vw - 7rem); } }

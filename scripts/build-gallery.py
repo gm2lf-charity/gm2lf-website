@@ -1,18 +1,23 @@
-#!/usr/bin/env python3
-import json, re
 from pathlib import Path
-root=Path(__file__).resolve().parents[1]
-gallery=root/'gallery'
-exts={'.jpg','.jpeg','.png','.webp','.gif'}
-labels={'community-events':'Community Events','projects':'Projects','minibus':'Minibus','gracie':'Gracie'}
-items=[]
-for folder,label in labels.items():
-    d=gallery/folder
-    for p in sorted(d.iterdir(),key=lambda x:x.name.lower()):
-        if p.is_file() and p.suffix.lower() in exts:
-            caption=re.sub(r'[-_]+',' ',p.stem).strip()
-            items.append({'src':p.relative_to(root).as_posix(),'category':folder,'categoryLabel':label,'caption':caption})
-data={'items':items}
-(root/'gallery-data.json').write_text(json.dumps(data,indent=2),encoding='utf-8')
-(root/'gallery-data.js').write_text('window.GM2LF_GALLERY_DATA = '+json.dumps(data,indent=2)+';\n',encoding='utf-8')
-print(f'Generated gallery-data.json with {len(items)} image(s).')
+import json
+
+root = Path(__file__).resolve().parents[1]
+gallery = root / 'gallery'
+exts = {'.jpg', '.jpeg', '.png', '.webp', '.gif'}
+items = []
+if gallery.exists():
+    for folder in sorted((p for p in gallery.iterdir() if p.is_dir()), key=lambda p: p.name.casefold()):
+        photos = sorted((p for p in folder.iterdir() if p.is_file() and p.suffix.lower() in exts), key=lambda p: p.name.casefold())
+        if not photos:
+            continue
+        cover = next((p for p in photos if p.name.lower() == 'cover.jpg'), photos[0])
+        # Use JSON encoding to safely handle spaces, punctuation and Unicode in paths.
+        def webpath(p):
+            from urllib.parse import quote
+            return '/'.join(quote(part) for part in p.relative_to(root).parts)
+        items.append({'name': folder.name, 'cover': webpath(cover), 'photos': [{'src': webpath(p), 'name': p.stem} for p in photos if p != cover]})
+        # cover.jpg is a thumbnail, not a gallery photograph unless it is the only image.
+        if not items[-1]['photos']:
+            items[-1]['photos'] = [{'src': webpath(cover), 'name': cover.stem}]
+(root / 'gallery-data.js').write_text('window.GM2LF_GALLERY = ' + json.dumps(items, ensure_ascii=False, indent=2) + ';\n', encoding='utf-8')
+print(f'Generated {len(items)} event galleries')

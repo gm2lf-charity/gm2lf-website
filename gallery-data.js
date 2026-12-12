@@ -24,5 +24,6 @@ window.GM2LF_GALLERY_DATA = {
       "categoryLabel": "Gracie",
       "caption": "Meet Gracie"
     }
-  ]
+  ],
+  "events": []
 };

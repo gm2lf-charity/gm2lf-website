@@ -102,5 +102,84 @@
 <footer><div class="wrap foot"><img src="images/header_logo_180x81.png" alt="GM2LF"><div><b>GM2LF Charity</b><br>Grace Mary to Lion Farm<br>Registered Charity No. 1197729<br><small>A Charitable Incorporated Organisation registered in England and Wales.</small></div><div class="social"><a href="https://www.facebook.com/gm2lfcharity-official" target="_blank" rel="noopener noreferrer"><img src="images/facebook-icon.png" alt="Facebook"><span>gm2lfcharity-official</span></a></div></div></footer>
 <script src="gallery-data.js"></script>
 <script src="js/gallery.js" defer></script>
+
+<!-- GM2LF Christmas Popup -->
+<div id="christmasPopup" class="christmas-overlay">
+  <div class="christmas-box">
+    <button
+      class="christmas-close"
+      onclick="closeChristmasPopup()"
+      aria-label="Close Christmas greeting">
+      &times;
+    </button>
+
+    <img
+      src="images/Merry Christmas from GM2LF Community.png"
+      alt="Merry Christmas from GM2LF Community">
+
+    <button
+      class="christmas-button"
+      onclick="closeChristmasPopup()">
+      Close
+    </button>
+  </div>
+</div>
+
+<style>
+.christmas-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 99999;
+  padding: 20px;
+}
+
+.christmas-box {
+  position: relative;
+  background: white;
+  padding: 15px;
+  border-radius: 15px;
+  max-width: 600px;
+  width: 100%;
+  text-align: center;
+}
+
+.christmas-box img {
+  width: 100%;
+  max-height: 75vh;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.christmas-close {
+  position: absolute;
+  top: 5px;
+  right: 10px;
+  font-size: 30px;
+  background: white;
+  border: none;
+  cursor: pointer;
+}
+
+.christmas-button {
+  margin-top: 10px;
+  padding: 10px 30px;
+  background: #be185d;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+</style>
+
+<script>
+function closeChristmasPopup() {
+  document.getElementById("christmasPopup").style.display = "none";
+}
+</script>
+	
 </body>
 </html>

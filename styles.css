@@ -41,7 +41,12 @@
 .gallery-filters button.active,.gallery-filters button:hover{background:var(--green);border-color:var(--green);color:#fff}
 .gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .gallery-item{border:0;padding:0;background:#fff;border-radius:13px;overflow:hidden;text-align:left;box-shadow:0 7px 24px #0001;cursor:pointer;color:var(--ink)}
-.gallery-item img{display:block;width:100%;height:220px;object-fit:cover;transition:transform .2s}
+.gallery-item img{display:block;width:100%;height:220px;object-fit:contain;transition:transform .2s}
+/* Keep Minibus and Gracie images filling their cards */
+.gallery-item:has(img[src*="minibus"]) img,
+.gallery-item:has(img[src*="gracie"]) img {
+    object-fit: cover;
+}
 .gallery-item:hover img{transform:scale(1.025)}
 .gallery-item span,
 .gallery-item small{display:block;padding:0 14px}
